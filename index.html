@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': the page itself has no way to send what is typed. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<!-- Prototype: keep out of search results until the Arabic text has been proofread. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f3d5c">
+<title>Si on se perd</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1 data-t="title"></h1>
+    <div class="langs" role="group" data-t-label="uiLang">
+      <button type="button" data-ui="fr" lang="fr">Français</button>
+      <button type="button" data-ui="en" lang="en">English</button>
+      <button type="button" data-ui="ar" lang="ar">العربية</button>
+    </div>
+    <p class="lead" data-t="lead"></p>
+    <p class="private" data-t="private"></p>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off" novalidate>
+      <section>
+        <div class="row">
+          <label class="field">
+            <span data-t="familyLang"></span>
+            <select id="familyLang">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-t="where"></span>
+            <select id="where">
+              <option value="fr" data-t="whereFr"></option>
+              <option value="other" data-t="whereOther"></option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-t="localLang"></span>
+            <select id="localLang">
+              <option value="fr">Français</option>
+              <option value="en">English</option>
+              <option value="ar">العربية</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2 data-t="numbers"></h2>
+        <p class="hint" id="numbersHint" data-t="numbersHint"></p>
+        <div id="contacts"></div>
+      </section>
+
+      <section>
+        <label class="field">
+          <span class="h2" data-t="meeting"></span>
+          <span class="hint" data-t="meetingHint"></span>
+          <input id="meeting" type="text" maxlength="60" dir="auto">
+        </label>
+      </section>
+
+      <section>
+        <label class="field">
+          <span class="h2" data-t="copies"></span>
+          <span class="hint" data-t="copiesHint"></span>
+          <input id="copies" type="number" inputmode="numeric" min="1" max="50" value="5" dir="ltr">
+        </label>
+      </section>
+
+      <section class="actions">
+        <p class="readback" data-t="readBack"></p>
+        <p class="problem" id="problem" role="alert" hidden></p>
+        <button type="submit" class="primary" id="print"></button>
+        <button type="button" id="blank" data-t="blank"></button>
+        <button type="button" id="clear" class="quiet" data-t="clear"></button>
+      </section>
+    </form>
+
+    <aside>
+      <h2 data-t="preview"></h2>
+      <div class="preview" id="preview"></div>
+      <h2 data-t="after"></h2>
+      <ol class="after">
+        <li data-t="after1"></li>
+        <li data-t="after2"></li>
+        <li data-t="after3"></li>
+        <li data-t="after4"></li>
+      </ol>
+      <p class="offline" id="offline" role="status" hidden data-t="offline"></p>
+    </aside>
+  </main>
+</div>
+
+<div id="sheet" dir="ltr" aria-hidden="true"></div>
+
+<script src="texts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
